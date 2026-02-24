@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Seat Booking</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Config for Tailwind to match Premium Design -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#3B82F6', // Blue 500
+                        secondary: '#64748B', // Slate 500
+                        success: '#22C55E', // Green 500
+                        danger: '#EF4444', // Red 500
+                        surface: '#F8FAFC', // Slate 50
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F1F5F9;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="h-screen w-screen overflow-hidden flex flex-col md:flex-row text-slate-800">
+
+    <!-- Mobile Header (Visible only on small screens) -->
+    <header class="md:hidden bg-white p-4 shadow-sm z-20 flex justify-between items-center">
+        <h1 class="text-lg font-bold text-slate-900">Library Seat</h1>
+        <div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="Profile" />
+        </div>
+    </header>
+
+    <!-- Desktop Sidebar / Navigation -->
+    <nav id="desktop-sidebar" class="hidden md:flex flex-col w-64 bg-white border-r border-slate-200 h-full p-6">
+        <h1 class="text-2xl font-bold text-slate-900 mb-10">Library App <span
+                class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full">v2.0</span></h1>
+
+        <div class="space-y-2 flex-1">
+            <a href="#map"
+                class="nav-item flex items-center p-3 rounded-xl hover:bg-slate-50 text-slate-600 transition-colors"
+                data-page="map">
+                <i data-lucide="map" class="w-5 h-5 mr-3"></i>
+                <span class="font-medium">Map View</span>
+            </a>
+            <a href="#reservation"
+                class="nav-item flex items-center p-3 rounded-xl hover:bg-slate-50 text-slate-600 transition-colors"
+                data-page="reservation">
+                <i data-lucide="ticket" class="w-5 h-5 mr-3"></i>
+                <span class="font-medium">My Reservation</span>
+            </a>
+            <a href="#profile"
+                class="nav-item flex items-center p-3 rounded-xl hover:bg-slate-50 text-slate-600 transition-colors"
+                data-page="profile">
+                <i data-lucide="user" class="w-5 h-5 mr-3"></i>
+                <span class="font-medium">Profile</span>
+            </a>
+
+            <button onclick="Data.logout()"
+                class="w-full nav-item flex items-center p-3 rounded-xl hover:bg-red-50 text-slate-600 hover:text-red-600 transition-colors text-left mt-8">
+                <i data-lucide="log-out" class="w-5 h-5 mr-3"></i>
+                <span class="font-medium">Logout</span>
+            </button>
+        </div>
+
+        <div class="mt-auto">
+            <div id="sidebar-profile" class="flex items-center p-3 rounded-xl bg-slate-50">
+                <!-- Injected by UI.renderSidebar() -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="app-content" class="flex-1 relative overflow-hidden bg-slate-100 p-0 md:p-6">
+        <!-- Content will be injected here by JS -->
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="mobile-nav"
+        class="md:hidden bg-white border-t border-slate-200 flex justify-around p-3 pb-safe z-30 fixed bottom-0 w-full">
+        <a href="#map" class="nav-item-mobile flex flex-col items-center text-slate-400" data-page="map">
+            <i data-lucide="map" class="w-6 h-6"></i>
+            <span class="text-[10px] mt-1">Map</span>
+        </a>
+        <a href="#reservation" class="nav-item-mobile flex flex-col items-center text-slate-400"
+            data-page="reservation">
+            <i data-lucide="ticket" class="w-6 h-6"></i>
+            <span class="text-[10px] mt-1">Ticket</span>
+        </a>
+        <a href="#profile" class="nav-item-mobile flex flex-col items-center text-slate-400" data-page="profile">
+            <i data-lucide="user" class="w-6 h-6"></i>
+            <span class="text-[10px] mt-1">Profile</span>
+        </a>
+    </nav>
+
+    <!-- Modals/Overlays -->
+    <div id="modal-container"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <!-- Modal content injected here -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js?v=8"></script>
+    <script src="js/ui.js?v=8"></script>
+    <script src="js/views/login.js?v=8"></script>
+    <script src="js/views/admin.js?v=8"></script>
+    <script src="js/views/map.js?v=8"></script>
+    <script src="js/views/reservation.js?v=8"></script>
+    <script src="js/views/profile.js?v=8"></script>
+    <script src="js/views/register.js?v=8"></script>
+    <script src="js/app.js?v=8"></script>
+
+</body>
+
+</html>
